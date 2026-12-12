@@ -1,0 +1,23 @@
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+
+# Dataset
+data/*
+!data/.gitkeep
+
+# Configuration sensible
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
