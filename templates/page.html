@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titre }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <strong>E-Commerce Intelligence<small>ML Platform</small></strong>
+  {% for cle, nom in menu %}<a href="/{{ cle }}" {% if cle == page %}class="actif"{% endif %}>{{ nom }}</a>{% endfor %}
+</nav>
+<main>
+<h1>{{ titre }}</h1>
+{% if kpi %}<div class="kpis">{% for nom, v in kpi.items() %}<div><span>{{ nom }}</span><b>{{ v }}</b></div>{% endfor %}</div>{% endif %}
+
+{% for f in formulaires %}
+<h2>{{ f.nom }}</h2>
+<p>Modèle utilisé : <b>{{ f.modele }}</b></p>
+<form method="post">
+  <input type="hidden" name="tache" value="{{ f.tache }}">
+  {% for c, i in f.champs.items() %}
+  <label>{{ libelles.get(c, c) }}
+    {% if i.choix is defined %}
+    <select name="{{ c }}">{% for o in i.choix %}<option {% if f.saisie.get(c) == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+    {% else %}
+    <input type="number" step="any" name="{{ c }}" min="{{ i.min }}" max="{{ i.max }}" value="{{ f.saisie.get(c, i.defaut) }}" required>
+    {% endif %}
+  </label>
+  {% endfor %}
+  <button>Prédire</button>
+</form>
+{% if f.resultat %}<p class="resultat">{{ f.resultat }}</p>{% endif %}
+{% if f.erreur %}<p class="erreur">{{ f.erreur }}</p>{% endif %}
+{% endfor %}
+
+{% for nom, html in tables %}
+<h2>{{ nom }}</h2>
+{% if html %}<div class="table">{{ html|safe }}</div>{% else %}<p>Pas encore de résultats : lancez <code>python lancer_tout.py</code>.</p>{% endif %}
+{% endfor %}
+
+{% if figures %}<div class="grille">{% for f in figures %}<a href="{{ url_for('static', filename='figures/' + f) }}"><img src="{{ url_for('static', filename='figures/' + f) }}" alt="{{ f }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+</main>
+</body>
+</html>
